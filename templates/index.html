@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+</head>
+<body>
+
+    <h1>Employee Management System</h1>
+
+    <h2>Add Employee</h2>
+
+    <form action="/add" method="POST">
+        <input type="text" name="name"
+        placeholder="Employee Name" required>
+
+        <input type="email" name="email"
+        placeholder="Employee Email" required>
+
+        <input type="number" name="salary"
+        placeholder="Salary" required>
+
+        <button type="submit">Add Employee</button>
+    </form>
+
+    <h2>Employee Records</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.id }}</td>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.salary }}</td>
+            <td>
+                <a href="/delete/{{ emp.id }}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

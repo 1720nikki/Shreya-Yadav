@@ -1,0 +1,36 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: employee-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: employee123
+      MYSQL_DATABASE: employee_db
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - employee-network
+
+  web:
+    build: .
+    container_name: employee-app
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: employee123
+      DB_NAME: employee_db
+    depends_on:
+      - db
+    networks:
+      - employee-network
+
+volumes:
+  mysql_data:
+
+networks:
+  employee-network:
+    driver: bridge
